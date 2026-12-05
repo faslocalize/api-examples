@@ -7,7 +7,7 @@ AI translation reads fluently and fails quietly: a dropped "not", a missing sent
 that breaks the page, prices in the wrong format, mixed forms of address. The FAS Vietnamese API checks its own
 work line by line:
 
-- **Memory first**: unchanged strings are never paid for twice and never change between builds.
+- **Memory first**: approved strings are reused, so unchanged text stays the same between builds.
 - **Locked code**: placeholders, tags, ICU plurals, Markdown and URLs are protected and verified.
 - **Deterministic checks** on numbers, dates, currency, omissions, untranslated leftovers, script and length.
 - **Cited Vietnamese rules**: 118 standards rules, 108 with legal or academic citations.
@@ -36,8 +36,9 @@ export FAS_API_KEY=vl_live_...
 
 ## Multilingual (early access)
 
-The same pipeline is in beta for English, Japanese, Korean, Chinese (Simplified), Thai and Indonesian targets.
-Write to business@faslocalize.com to join.
+The same pipeline is in beta for English, Japanese, Korean, Chinese (Simplified), Thai and Indonesian targets:
+one job, up to 8 target languages. Early access on request:
+https://faslocalize.com/multilingual-translation-api?utm_source=github&utm_medium=listing&utm_campaign=directories-2612
 
 ## Your data
 
