@@ -1,0 +1,25 @@
+{
+  "documentId": "…",
+  "segments": [
+    {
+      "id": "checkout.title",
+      "source": "Review your order",
+      "target": "Xem lại đơn hàng",
+      "tier": "standard",
+      "score": {
+        "segmentId": "checkout.title",
+        "confidence": 0.9,
+        "triage": "AUTO",
+        "reasons": ["…"]
+      }
+    },
+    { "id": "settings.save", "target": "Lưu thay đổi", "tier": "standard", "score": { "…": "…" } }
+  ],
+  "audit": {
+    "rulesetVersion": "1.0.0",
+    "summary": { "segments": 2, "issues": 0, "mqmScore": 100, "passRate": 1 }
+  },
+  "providersUsed": ["…"],
+  "requestId": "…",
+  "stats": { "tmReused": 0, "tmHinted": 0, "scored": 2 }
+}
