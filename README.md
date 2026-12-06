@@ -18,7 +18,9 @@ Docs and plans: https://faslocalize.com/developers?utm_source=github&utm_medium=
 ## Get a key
 
 A free key (email only, no card) runs the rule checks (`POST /v1/audit`, about 5,000 words a month) and sends
-your text to no AI provider. Translation needs a paid plan.
+your text to no AI provider. Translation needs a paid plan: Starter $49/month (50,000 words),
+Growth $99/month (250,000), Scale $349/month (1,000,000), top-up $60 per 100,000 words, Enterprise custom
+(USD, excl. VAT; yearly = 12 months for the price of 10).
 Sign up: https://faslocalize.com/developers/signup?utm_source=github&utm_medium=listing&utm_campaign=directories-2612
 
 ```sh
