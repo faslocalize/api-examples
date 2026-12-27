@@ -8,19 +8,22 @@ const read = (file) => JSON.parse(readFileSync(file, "utf8"));
 const source = read(from);
 const have = existsSync(to) ? read(to) : {};
 
-// Vietnamese has one plural form: where i18next has an _other,
-// the _one, _few ... are left out.
-const needed = (node) => (key) => {
-  const plural = key.match(/^(.*)_(zero|one|two|few|many)$/);
-  return !plural || !(plural[1] + "_other" in node);
-};
+// Plurals of i18next: Vietnamese words are the same for one and for many, so
+// _other is translated and _one gets the same text. A _zero is a text of its own.
 const walk = (node, had, path, text) => {
   if (typeof node === "string") return text(node, had, path.join("."));
   if (!node || typeof node !== "object") return node;
   const into = (key) => walk(node[key], had?.[key], [...path, key], text);
   if (Array.isArray(node)) return node.map((x, i) => into(i) ?? x);
-  const keys = Object.keys(node).filter(needed(node));
-  return Object.fromEntries(keys.map((key) => [key, into(key)]));
+  const pairs = Object.keys(node).flatMap((key) => {
+    const name = key.match(/^(.*)_(?:one|two|few|many)$/)?.[1];
+    if (name && name + "_other" in node) return []; // comes with its _other
+    const value = into(key);
+    const one = key.replace(/_other$/, "_one");
+    if (one === key || !(one in node)) return [[key, value]];
+    return [[one, had?.[one] || value], [key, value]];
+  });
+  return Object.fromEntries(pairs);
 };
 
 // What the Vietnamese file already has stays. Only the rest is sent.

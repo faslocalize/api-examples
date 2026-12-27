@@ -6,7 +6,7 @@ from fas import translate
 po = polib.pofile(sys.argv[1])
 todo = po.untranslated_entries()
 
-# Of a plural the general form is sent: Vietnamese has only one.
+# Of a plural the general form is sent: gettext keeps one for Vietnamese.
 vietnamese = translate({
     str(i): entry.msgid_plural or entry.msgid
     for i, entry in enumerate(todo)

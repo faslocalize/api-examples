@@ -44,7 +44,11 @@ node json.mjs locales/en/app.json locales/vi/app.json
 | Android `strings.xml` | [`android.mjs`](locale-files/android.mjs) | Arrays, plurals, and strings marked not to translate |
 
 All four share [`fas.mjs`](locale-files/fas.mjs), which sends any number of lines as jobs and names the lines a person
-should read. How each one works: [Locale files](https://faslocalize.com/docs/files). For Next.js and React:
+should read. [`count.mjs`](locale-files/count.mjs) counts the words of your files before anything is sent, without a key.
+[`marks.mjs`](locale-files/marks.mjs) protects placeholders the API does not know, such as `:name` in Laravel or
+`*|NAME|*` in a newsletter ([how](https://faslocalize.com/docs/placeholders)).
+
+How each script works: [Locale files](https://faslocalize.com/docs/files). For Next.js and React:
 [Next.js and React](https://faslocalize.com/docs/nextjs).
 
 ## Python

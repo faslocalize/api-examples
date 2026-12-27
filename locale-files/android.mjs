@@ -9,7 +9,7 @@ const RESOURCE =
 const TEXT = /(<(string|item)(?:\s[^>]*)?(?<!\/)>)([\s\S]*?)(<\/\2>)/g;
 
 // Not needed in values-vi: comments, strings that are not for translation,
-// and plural forms Vietnamese does not have.
+// and all plural forms but "other", which Android takes when a form is missing.
 const FIXED =
   /\s*<(string(?:-array)?|plurals)\s[^>]*translatable="false"[^>]*>[\s\S]*?<\/\1>/g;
 const FORMS =
