@@ -1,0 +1,15 @@
+{
+  "segments": [
+    {
+      "id": "refund.sent",
+      "target": "Xin chào {name}, khoản hoàn tiền $1.250,50 của bạn đã được gửi vào ngày 5 tháng 3 năm 2026.",
+      "score": { "triage": "AUTO", "confidence": 0.93, "reasons": [] }
+    },
+    {
+      "id": "settings.save",
+      "target": "Nhấp vào <b>Lưu</b> để lưu thay đổi.",
+      "score": { "triage": "AUTO", "confidence": 0.95, "reasons": [] }
+    }
+  ],
+  "stats": { "billedChars": 200, "failed": 0 }
+}

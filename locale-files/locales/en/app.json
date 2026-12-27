@@ -1,0 +1,11 @@
+{
+  "home": {
+    "title": "Borrow tools from your neighbours",
+    "button": "Find a tool"
+  },
+  "loan": {
+    "due_one": "Bring it back in {{count}} day",
+    "due_other": "Bring it back in {{count}} days",
+    "fee": "The deposit of $20.00 comes back to you when the tool does."
+  }
+}

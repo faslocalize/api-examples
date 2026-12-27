@@ -1,52 +1,90 @@
-# FAS Vietnamese API: examples
+# Translation API examples: JSON, PO, XLIFF, Android and Python into Vietnamese
 
-Translate websites and apps into Vietnamese from 50+ languages, with every line checked and marked
-**safe to ship** or **needs review**.
+Short scripts that translate the files of an app, a website or a shop into Vietnamese with the
+[FAS Vietnamese API](https://faslocalize.com/vietnamese-translation-api), and find the mistakes in Vietnamese
+translations you already have. They are the scripts of the [documentation](https://faslocalize.com/docs), and we run
+them against real files before we publish them.
 
-AI translation reads fluently and fails quietly: a dropped "not", a missing sentence, a `{name}` placeholder
-that breaks the page, prices in the wrong format, mixed forms of address. The FAS Vietnamese API checks its own
-work line by line:
+FAS Localize is a translation business in Da Nang, Vietnam. We sell translation in two ways: an API that returns text
+you can publish without a reviewer, and native linguists for the text that still needs a person.
 
-- **Memory first**: approved strings are reused, so unchanged text stays the same between builds.
-- **Locked code**: placeholders, tags, ICU plurals, Markdown and URLs are protected and verified.
-- **Deterministic checks** on numbers, dates, currency, omissions, untranslated leftovers, script and length.
-- **Cited Vietnamese rules**: 118 standards rules, 108 with legal or academic citations.
-- **A confidence lane per line**: auto-approve, quick review or must review, with the reason.
+## First request, free
 
-Docs and plans: https://faslocalize.com/developers?utm_source=github&utm_medium=listing&utm_campaign=directories-2612
-
-## Get a key
-
-A free key (email only, no card) runs the rule checks (`POST /v1/audit`, about 5,000 words a month) and sends
-your text to no AI provider. Translation needs a paid plan: Starter $49/month (50,000 words),
-Growth $99/month (250,000), Scale $349/month (1,000,000), top-up $60 per 100,000 words, Enterprise custom
-(USD, excl. VAT; yearly = 12 months for the price of 10).
-Sign up: https://faslocalize.com/developers/signup?utm_source=github&utm_medium=listing&utm_campaign=directories-2612
+1. [Get a key](https://faslocalize.com/signup) with Google or your e-mail address. No card. The free key checks 5,000
+   words a month.
+2. Put it into your terminal: `export FAS_API_KEY="vl_live_..."`
+3. Run one of these. The Vietnamese line in it lost its `{count}`, and the API should notice.
 
 ```sh
-export FAS_API_KEY=vl_live_...
+sh first-request/check.sh
+node first-request/check.mjs
+python first-request/check.py
 ```
 
-## Examples
+```text
+inbox.count fail
+  error L0-PH Placeholder {count} of the source is missing in the target.
+```
 
-| File | What it does | Plan |
+## Translate the files of a project
+
+These need Node.js 20 and a [paid plan](https://faslocalize.com/pricing), from 49 USD a month for 50,000 words.
+
+```sh
+cd locale-files
+npm install
+node json.mjs locales/en/app.json locales/vi/app.json
+```
+
+| Your files | Script | What it keeps |
 |---|---|---|
-| [`examples/audit.mjs`](examples/audit.mjs) | Audit a Vietnamese translation against the standards rules (Node 18+) | Free |
-| [`examples/audit.py`](examples/audit.py) | The same audit in Python (`requests`) | Free |
-| [`examples/translate.sh`](examples/translate.sh) | Translate two UI strings with scoring (curl) | Paid |
-| [`examples/translate-response.json`](examples/translate-response.json) | Shape of a translate response: target, confidence and lane per segment | |
+| JSON for i18next, next-intl, vue-i18n | [`json.mjs`](locale-files/json.mjs) | Keys, plurals, and every line that is translated already |
+| PO for Django, WordPress, gettext | [`po.mjs`](locale-files/po.mjs) | Entries with a translation; only empty ones are filled |
+| XLIFF 1.2 from Angular or a translation tool | [`xliff.mjs`](locale-files/xliff.mjs) | Tags inside a line, checked against the original |
+| Android `strings.xml` | [`android.mjs`](locale-files/android.mjs) | Arrays, plurals, and strings marked not to translate |
 
-## Multilingual (early access)
+All four share [`fas.mjs`](locale-files/fas.mjs), which sends any number of lines as jobs and names the lines a person
+should read. How each one works: [Locale files](https://faslocalize.com/docs/files). For Next.js and React:
+[Next.js and React](https://faslocalize.com/docs/nextjs).
 
-The same pipeline is in beta for English, Japanese, Korean, Chinese (Simplified), Thai and Indonesian targets:
-one job, up to 8 target languages. Early access on request:
-https://faslocalize.com/multilingual-translation-api?utm_source=github&utm_medium=listing&utm_campaign=directories-2612
+## Python
+
+```sh
+cd python
+pip install -r requirements.txt
+python csv_names.py                                      # products.csv gets a column in Vietnamese
+python django_po.py locale/vi/LC_MESSAGES/django.po      # fills what is not translated yet
+```
+
+[`fas.py`](python/fas.py) is one file with two functions, `translate` and `check`. Copy it into your project. How it
+works: [Python](https://faslocalize.com/docs/python).
+
+## What comes back
+
+Every line has a mark, so nobody has to read everything ([example answer](first-request/translate-answer.json)):
+
+| Mark | It means | Do this |
+|---|---|---|
+| `AUTO` | High confidence and nothing found | Publish it |
+| `QUICK` | A small doubt | One glance is enough |
+| `MUST` | A check failed or the confidence is low | Let a person decide |
+
+Money, legal, medical and regulated text should always be read by a person, whatever the mark.
+
+## Without a script of your own
+
+- **Check files on your computer:** `npx @faslocalize/cli audit "locales/vi/**/*.json"`
+- **Check every pull request:** the [GitHub Action](https://github.com/faslocalize/vietnamese-qa-action)
+- **In Claude, Cursor or VS Code:** the [MCP server](https://github.com/faslocalize/fas-vietnamese-mcp) lets the
+  assistant translate and check while it writes the code
+- **In n8n:** the [n8n node](https://github.com/faslocalize/n8n-nodes-faslocalize)
+- **When a job ends:** [`webhooks/test-webhook.mjs`](webhooks/test-webhook.mjs) sends your server a signed test call
+  ([Webhooks](https://faslocalize.com/docs/webhooks))
 
 ## Your data
 
-Website copy is public by design. Do not send confidential material (contracts, internal documents, personal
-data) to the hosted API: write to business@faslocalize.com and we run the engine locally for you.
-Privacy: https://faslocalize.com/privacy#api · Terms: https://faslocalize.com/terms#api
+The free key sends your text to no AI provider. Paid translation does; the
+[list of providers and how long text is kept](https://faslocalize.com/privacy#api) is public. FAS trains no model on
+customer text. Terms: [API terms](https://faslocalize.com/terms#api).
 
----
-FAS Localize, Da Nang, Vietnam · https://faslocalize.com
+Questions: business@faslocalize.com. Licence of these examples: MIT.

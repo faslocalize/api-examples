@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@faslocalize/client": "^0.2.0",
+    "gettext-parser": "^10.0.4"
+  }
+}
