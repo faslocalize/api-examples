@@ -28,7 +28,7 @@ inbox.count fail
 
 ## Translate the files of a project
 
-These need Node.js 20 and a [paid plan](https://faslocalize.com/pricing), from 49 USD a month for 50,000 words.
+These need Node.js 20 and [paid words](https://faslocalize.com/pricing): 10 USD for 10,000 words with no monthly plan, or a plan from 49 USD a month for 75,000 words.
 
 ```sh
 cd locale-files
